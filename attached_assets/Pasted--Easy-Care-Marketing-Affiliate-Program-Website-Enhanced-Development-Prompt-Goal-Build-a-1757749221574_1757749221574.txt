@@ -1,0 +1,426 @@
+# Easy Care Marketing — Affiliate Program Website (Enhanced Development Prompt)
+
+## Goal:
+Build a fully dynamic, secure, and scalable Affiliate Marketing web platform for Easy Care Marketing. The system must allow affiliates to register, sell products, track commissions, invite referrals, and level up. Admins must be able to monitor all activity, verify sales, manage products, and analyze business performance with advanced analytics and security features.
+
+---
+
+## Home Page
+The landing page should serve as the main entry point and marketing hub for the affiliate program.
+
+### Home Page Layout:
+Header Section:
+- Easy Care Marketing logo and branding
+- Navigation menu: Home, About, Products, Join Program, Login
+- Call-to-action button: "Start Earning Today"
+- Language selector (Multi-language support)
+- Dark/Light theme toggle
+
+Hero Section:
+- Compelling headline: "Turn Your Network Into Income"
+- Subheading explaining the affiliate opportunity
+- Key benefits: "Earn up to 22% commission", "Flexible work", "No investment required"
+- Primary CTA: "Join Our Affiliate Program"
+- Secondary CTA: "Learn More"
+- Real-time earnings calculator widget
+
+Features Section:
+- Commission structure overview with interactive visual tier display
+- Success stories with verified testimonials
+- Step-by-step animated process: Sign Up → Sell → Earn
+- Trust badges and security certifications
+
+Statistics Dashboard (Public - Real-time):
+- Total affiliates joined (live counter)
+- Total products sold (live counter)
+- Total commissions paid (live counter)
+- Top performer spotlight with earnings
+- Geographic distribution map
+
+Product Showcase:
+- Featured products with high-quality images and commission rates
+- Product categories with filtering
+- "View All Products" with advanced search
+- Customer reviews and ratings
+
+Getting Started Section:
+- Interactive 3-step process visualization
+- Requirements checklist
+- Support and training information
+- Video tutorials integration
+
+Footer:
+- Contact information with live chat
+- Terms & Conditions
+- Privacy Policy
+- Social media integration
+- Newsletter signup
+
+### Home Page Functionality:
+- Progressive Web App (PWA) capabilities
+- Responsive design for all devices
+- Fast loading with lazy loading and CDN
+- SEO optimized content with meta tags
+- Lead capture forms with validation
+- Integration with signup flow
+- Admin-editable content sections
+- A/B testing ready
+
+---
+
+## Security Enhancements:
+- Two-factor authentication (2FA) for admin accounts
+- Rate limiting for all API endpoints (configurable)
+- CSRF protection tokens for all forms
+- Advanced input sanitization and validation
+- Encrypted password storage with bcrypt + salt
+- Session timeout management (configurable)
+- IP whitelisting for admin panel
+- File upload security (type validation, size limits, virus scanning)
+- XSS protection headers
+- Fraud detection algorithms for sales verification
+- Audit logging for all admin actions
+- Backup encryption and versioning
+
+---
+
+## Data Storage Requirement (Enhanced):
+- Use .json files as the database with caching mechanism
+- Implement JSON indexing simulation for faster queries
+- For each new user, generate a unique User ID (numeric string, e.g., "388349731079239189")
+- Enhanced directory structure with backup system:
+  /G6XmA1QilKXh9xQgqksBMTK4dvzhG4MgbR7KeQ2d6J1SdRFGZ2/
+    ├─ backups/
+    │   ├─ daily/
+    │   ├─ weekly/
+    │   └─ monthly/
+    ├─ cache/
+    │   └─ query_cache/
+    └─ <random_unique_folder_id>/
+         └─ 388349731079239189EASYCAREMARKETING/
+              ├─ 388349731079239189_profile.json
+              ├─ 388349731079239189_products.json
+              ├─ 388349731079239189_sales.json
+              ├─ 388349731079239189_referrals.json
+              ├─ 388349731079239189_commissions.json
+              ├─ 388349731079239189_notifications.json
+              ├─ 388349731079239189_analytics.json
+              └─ 388349731079239189_<date>_Pbqn65UYmXEeJG5XxfsrkKdV5tRJinWqpDFly7FlJdqEDqaFzX.json
+
+Master JSON minimum structure (enhanced):
+{
+  "userID": "388349731079239189",
+  "created_at": "2025-09-12T12:34:56Z",
+  "last_login": "2025-09-13T10:30:45Z",
+  "master_key": "Pbqn65UYmXEeJG5XxfsrkKdV5tRJinWqpDFly7FlJdqEDqaFzX",
+  "security": {
+    "two_factor_enabled": false,
+    "failed_login_attempts": 0,
+    "last_password_change": "2025-09-12T12:34:56Z"
+  },
+  "preferences": {
+    "theme": "light",
+    "language": "en",
+    "notifications": {
+      "email": true,
+      "push": true,
+      "sms": false
+    }
+  },
+  "linked_files": {
+    "profile": "388349731079239189_profile.json",
+    "products": "388349731079239189_products.json",
+    "sales": "388349731079239189_sales.json",
+    "referrals": "388349731079239189_referrals.json",
+    "commissions": "388349731079239189_commissions.json",
+    "notifications": "388349731079239189_notifications.json",
+    "analytics": "388349731079239189_analytics.json",
+    "audit": "388349731079239189_audit.json"
+  },
+  "referral_code_used": null,
+  "initial_progress_percent": 0,
+  "last_sync": "2025-09-12T12:40:00Z",
+  "version": "2.0"
+}
+
+---
+
+## Core Features (Enhanced)
+
+### 1. Authentication & Security
+Affiliate Signup:
+- Full Name (with validation)
+- Email (with verification)
+- Username (uniqueness check)
+- Password (strength requirements)
+- Confirm Password
+- Phone Number (with OTP verification)
+- Optional: Referral Code (affiliate referral)
+- Terms and conditions acceptance
+- CAPTCHA verification
+- On signup:
+  - Generate secure UserID
+  - Send email verification
+  - Create folder structure and initialize JSON files
+  - Create master JSON and set initial_progress_percent
+  - Send welcome email with onboarding guide
+
+Login (Affiliate/Admin):
+- Username/Email & Password
+- Two-factor authentication support
+- "Remember Me" option
+- Password reset functionality
+- Account lockout after failed attempts
+- Session-based authentication with JWT
+- Rate limiting and CAPTCHA after multiple failures
+
+### 2. Enhanced Affiliate Dashboard
+Display:
+- Personalized welcome message
+- Real-time statistics widgets
+- Profile completion progress
+- Total sales with trend charts
+- Commission earned with breakdown
+- Current level & commission percentage
+- Interactive progress bar toward next level
+- Remaining sales required for upgrade
+- Personal referral code with QR code
+- Referral performance analytics:
+  - Number of invited users with conversion rates
+  - Names/userIDs of referred users
+  - Sales generated by referrals with charts
+  - Earnings from referrals over time
+- Sales list with advanced filtering (Pending/Verified/Rejected)
+- Interactive leaderboard with rankings
+- Achievement badges and challenges
+- Notification center
+- Quick action shortcuts
+
+Actions:
+- Add Sale (with drag-drop file upload)
+- View Referral Status (with sharing tools)
+- View Product Catalog (with search and filters)
+- Generate Reports (custom date ranges)
+- Update Profile
+- Manage Notifications
+
+### 3. Advanced Sales Management
+Fields (Enhanced):
+- Select Product (with autocomplete and images)
+- Quantity sold (with inventory check)
+- Customer name (with validation)
+- Customer phone (with format validation)
+- Customer email (optional)
+- Payment method (Cash on Delivery/Online/Bank Transfer)
+- Upload proof (multiple files, drag-drop)
+- Sale notes/comments
+- Location/territory
+- Sale date (auto-filled, editable)
+
+Process:
+- Auto-save drafts while filling
+- Real-time validation
+- On submit, sale added with status = Pending
+- Automatic email notification to admin
+- SMS notification option
+- Commission calculation preview
+- Duplicate sale detection
+- Bulk upload option for multiple sales
+
+### 4. Advanced Admin Dashboard
+Display:
+- Executive summary with KPIs
+- Real-time sales monitoring
+- Total sales with trend analysis
+- Top-selling affiliates with performance metrics
+- Top-selling products with analytics
+- Geographic sales distribution
+- Daily/Monthly/Yearly reports with comparisons
+- Business profit & expenses tracking
+- Conversion funnel analysis
+- Fraud detection alerts
+- System health monitoring
+
+Actions:
+- Bulk verify sales (approve/reject multiple)
+- Advanced product management
+- Affiliate performance analysis
+- Revenue forecasting
+- Commission adjustment tools
+- Automated report generation
+- System settings management
+- User role management
+
+### 5. Enhanced Product Management
+Fields:
+- Product ID (auto-generated option)
+- Product Name (with SEO optimization)
+- Cost Price (with currency conversion)
+- Selling Price (with profit margin calculation)
+- Commission Rate (customizable per product)
+- Quantity available (with low stock alerts)
+- Product description (rich text editor)
+- Product category (with hierarchical structure)
+- Product images (multiple, with compression)
+- Product specifications
+- Shipping information
+- SEO meta tags
+- Product status (Active/Inactive/Coming Soon)
+
+Advanced Features:
+- Bulk import/export
+- Product variants support
+- Inventory tracking
+- Price history
+- Performance analytics per product
+- Related products suggestions
+
+### 6. Advanced Affiliate Management
+Display:
+- Comprehensive affiliate profiles
+- Performance metrics dashboard
+- Sales history with analytics
+- Commission tracking with adjustments
+- Level progression history
+- Referral network visualization
+- Communication history
+- Performance ratings
+- Goal tracking
+- Custom notes and tags
+
+Bulk Operations:
+- Mass communication
+- Commission adjustments
+- Level promotions
+- Account status changes
+- Report generation
+
+---
+
+## Enhanced Features
+
+### Real-time Notifications System:
+- In-app notifications with bell icon
+- Email notifications with customizable templates
+- Push notifications (web and mobile)
+- SMS notifications (optional)
+- Webhook support for external integrations
+
+### Advanced Analytics:
+- Interactive charts and graphs
+- Custom dashboard creation
+- Conversion tracking
+- Heat map integration
+- A/B testing framework
+- Goal setting and tracking
+- Cohort analysis
+- Revenue attribution
+
+### Communication Hub:
+- In-app messaging system
+- Announcement broadcast
+- Help desk integration
+- Live chat support (admin-affiliate)
+- Video call scheduling
+- Document sharing
+- Community forum
+
+### Mobile Optimization:
+- Progressive Web App (PWA)
+- Offline functionality
+- Touch-friendly interface
+- Mobile-specific features
+- App-like experience
+- Push notifications
+
+---
+
+## Performance Optimizations:
+- Lazy loading for images and content
+- CDN integration for static assets
+- Advanced caching mechanism
+- Image compression and WebP support
+- Minified and bundled assets
+- Gzip compression
+- Service worker implementation
+- Database query optimization
+- Asynchronous processing
+- Background job processing
+
+---
+
+## Process Flow (Enhanced)
+[Home Page] ---> [Signup + Email Verification] ---> [Onboarding Tour] ---> [Dashboard]
+                                                                                    |
+[Admin Portal] ---> [Admin Dashboard] ---> [Real-time Monitoring]                  |
+                           |                                                        |
+                           |---> [Bulk Operations]                                 |
+                           |---> [Advanced Analytics]                              |
+                           |---> [Communication Center]                            |
+                           |---> [System Management]                               |
+                                                                                    |
+[Affiliate Dashboard] ---> [Sales Management] ---> [Real-time Tracking]           |
+                    |                                                              |
+                    |---> [Referral Center] ---> [Social Sharing]                 |
+                    |---> [Analytics Hub] ---> [Custom Reports]                   |
+                    |---> [Communication] ---> [Support Center]                   |
+                    |---> [Profile Management] ---> [Settings & Preferences]      |
+
+---
+
+## Tech Requirements (Enhanced):
+- Backend: Node.js with Express.js or PHP 8+ with modern framework
+- Database: Enhanced JSON file system with indexing
+- Frontend: Modern JavaScript (ES6+), CSS3, HTML5
+- Framework Options: React.js, Vue.js, or vanilla JS with modern build tools
+- Authentication: JWT with refresh tokens
+- File Storage: Cloud storage integration (local server storage)
+- Email Service: SMTP integration with template engine
+- Payment Integration: Ready for payment gateway integration
+- API: RESTful API with rate limiting
+- Monitoring: Error tracking and performance monitoring
+- Testing: Unit and integration testing setup
+- Deployment: Docker containerization ready
+- CI/CD: Automated deployment pipeline
+
+---
+
+## Advanced Security Measures:
+- Content Security Policy (CSP) headers
+- HTTP Strict Transport Security (HSTS)
+- Regular security audits
+- Vulnerability scanning
+- Data encryption at rest and in transit
+- Regular backup testing
+- Disaster recovery plan
+- Compliance with data protection regulations
+
+---
+
+## Notes:
+- Multi-stage sales verification process
+- Automated fraud detection with machine learning
+- Advanced referral tracking with attribution
+- Multi-currency support ready
+- Scalable architecture for growth
+- API-first design for future integrations
+- Comprehensive audit trails
+- Advanced reporting with business intelligence
+- Mobile app development ready
+- White-label solution capability
+
+---
+
+## Future Roadmap:
+- AI-powered sales predictions
+- Advanced gamification features
+- Social media automation
+- Advanced CRM integration
+- Machine learning for fraud detection
+- Blockchain integration for transparency
+- Voice interface support
+- Advanced A/B testing platform
+- Predictive analytics
+- Advanced workflow automation
+
+The platform is designed to be enterprise-ready with scalability, security, and user experience as primary focus areas while maintaining the simplicity of JSON-based data storage.
